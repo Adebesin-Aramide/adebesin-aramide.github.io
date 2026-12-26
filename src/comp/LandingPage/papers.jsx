@@ -8,6 +8,8 @@ const papers = [
     authors: "Adebesin, A., Tairu, Z.",
     venue: "WiML @ NeurIPS 2026",
     year: "2026",
+    status: "Accepted",
+    type: "Poster",
     links: [
       { text: "OpenReview", url: "https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/WiML/Authors#your-submissions" },
     ]
@@ -19,6 +21,8 @@ const papers = [
     authors: "Adebesin, A., Ugbo, I., Ogundeji, O., Shiaki, N., Adegoke, S., Shiaki, T., Gbayisomore, T., Iorumbur, A., Raymond, C.",
     venue: "MIRASOL @ MICCAI 2026",
     year: "2026",
+    status: "Accepted",
+    type: "Workshop paper",
     links: [
       { text: "OpenReview", url: "https://openreview.net/group?id=MICCAI.org/2026/Workshop/MIRASOL/Authors&referrer=%5BHomepage%5D(%2F)" },
     ]
@@ -30,6 +34,8 @@ const papers = [
     authors: "Adebesin, A., Tairu, Z.",
     venue: "LoResLM @ EACL 2026",
     year: "2026",
+    status: "Published",
+    type: "Workshop paper",
     links: [
       { text: "ACL Anthology", url: "https://aclanthology.org/2026.loreslm-1.8/" },
     ]
@@ -58,6 +64,7 @@ const Papers = () => {
     return result;
   };
 
+
   return (
     <PapersSection id="publications">
       <h1>Publications</h1>
@@ -68,7 +75,14 @@ const Papers = () => {
             <h3 className="paper-title">{paper.title}</h3>
             <p className="paper-authors">{renderAuthorsWithBoldName(paper.authors)}</p>
             <p className="paper-venue">{paper.venue}</p>
-            <p className="paper-status">{paper.status}</p>
+            {(paper.status || paper.type) && (
+              <div className="paper-tags">
+                {paper.status && (
+                  <span className={`chip chip-${paper.status.toLowerCase()}`}>{paper.status}</span>
+                )}
+                {paper.type && <span className="chip chip-type">{paper.type}</span>}
+              </div>
+            )}
             {paper.links && paper.links.length > 0 && (
               <div className="paper-links">
                 {paper.links.map((link, index) => (

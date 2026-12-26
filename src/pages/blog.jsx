@@ -1,6 +1,7 @@
 import { BlogSection } from "../assets/styles";
 import Nav from "../comp/LandingPage/nav";
 import Footer from "../comp/LandingPage/footer";
+import useReveal from "../hooks/useReveal";
 import blog1 from "../assets/img/blog1.jpeg"
 import blog2 from "../assets/img/blog2.jpeg"
 import blog3 from "../assets/img/blog3.jpeg"
@@ -156,62 +157,85 @@ const blogPosts = [
     }
   ];
 
-const Blog = () => {
-  return (
-    <>
-      <Nav />
-      <BlogSection>
-        <div className="blog-header">
-          <h1>Blog</h1>
-          <p>Thoughts, insights, and experiences from my journey in AI and technology</p>
-        </div>
-        
-        <div className="blog-grid">
-          {blogPosts.map((post) => (
-            <article key={post.id} className="blog-card">
-              <div className="blog-image">
-                <img src={post.image} alt={post.title} />
-                <div className="blog-overlay">
-                {post.publication && (
-                    <span className="publication-badge">{post.publication}</span>
-                )}
-                </div>
-              </div>
-              
-              <div className="blog-content">
-                <div className="blog-meta">
-                  <span className="blog-date">{post.date}</span>
-                  <span className="blog-read-time">{post.readTime}</span>
-                </div>
-                
-                <h2 className="blog-title">{post.title}</h2>
-                <p className="blog-excerpt">{post.excerpt}</p>
-                
-                <div className="blog-links">
-                  {post.links && post.links.map((link, index) => (
-                    <a 
-                      key={index}
-                      href={link.url} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="blog-link"
-                    >
-                      Link to Blog
-                    </a>
-                  ))}
-                </div>
-                
-                <div className="blog-author">
-                  <span>By {post.author}</span>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </BlogSection>
-      <Footer />
-    </>
-  );
-};
+  const [featured, ...others] = blogPosts;
 
-export default Blog;
+  const postLinks = (post) => (
+    <div className="blog-links">
+      {post.links &&
+        post.links.map((link) => (
+          <a
+            key={link.url}
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="blog-link"
+          >
+            {link.text || "Read post"} <span aria-hidden="true">→</span>
+          </a>
+        ))}
+    </div>
+  );
+  
+  const Blog = () => {
+    useReveal(".blog-header, .blog-featured, .blog-card");
+  
+    return (
+      <>
+        <Nav />
+        <BlogSection>
+          <div className="blog-header">
+            <p className="blog-eyebrow">Writing</p>
+            <h1>Blog</h1>
+            <p>Thoughts, insights, and experiences from my journey in AI and technology</p>
+            <span className="blog-count">{blogPosts.length} posts</span>
+          </div>
+  
+          <article className="blog-featured">
+            <div className="featured-image">
+              <img src={featured.image} alt={featured.title} />
+            </div>
+            <div className="featured-body">
+              <span className="featured-badge">Latest</span>
+              <div className="blog-meta">
+                <span className="blog-date">{featured.date}</span>
+                <span className="blog-read-time">{featured.readTime}</span>
+              </div>
+              <h2 className="featured-title">{featured.title}</h2>
+              <p className="featured-excerpt">{featured.excerpt}</p>
+              {postLinks(featured)}
+              <p className="blog-author">By {featured.author}</p>
+            </div>
+          </article>
+  
+          <h2 className="blog-subheading">More posts</h2>
+          <div className="blog-grid">
+            {others.map((post) => (
+              <article key={post.id} className="blog-card">
+                <div className="blog-image">
+                  <img src={post.image} alt={post.title} loading="lazy" />
+                  {post.publication && <span className="publication-badge">{post.publication}</span>}
+                </div>
+  
+                <div className="blog-content">
+                  <div className="blog-meta">
+                    <span className="blog-date">{post.date}</span>
+                    <span className="blog-read-time">{post.readTime}</span>
+                  </div>
+  
+                  <h3 className="blog-title">{post.title}</h3>
+                  <p className="blog-excerpt">{post.excerpt}</p>
+  
+                  {postLinks(post)}
+                  <p className="blog-author">By {post.author}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </BlogSection>
+        <Footer />
+      </>
+    );
+  };
+  
+  export { blogPosts };
+  export default Blog;

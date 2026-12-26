@@ -1,33 +1,60 @@
 import { HeroContainer } from "../../assets/styles"
-import profile from "../../assets/img/Aramide 2.jpg"
+import profile from "../../assets/img/profile_pic.png"
+import TypedTagline from "./typedTagline"
+
+const interests = [
+  "Medical Imaging",
+  "Computer Vision",
+  "NLP",
+  "Recommendation Systems",
+  "HR Technology",
+]
 
 const Hero = () => {
   return (
     <HeroContainer id="hero">
-      <h1>Aramide Adebesin</h1>
-      <div className="hero-content">
-        <div className="hero-text">
-          <div className="social-links">
-            <a href="mailto:adebesinaramide@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
-            <a href="https://drive.google.com/file/d/1zfo1qMiF0SwVEHC4IYKH-d2EmVARPGu3/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
-            <a href="https://github.com/Adebesin-Aramide" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/aramide-adebesin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://x.com/hara__myde" target="_blank" rel="noopener noreferrer">Twitter</a>
-          </div>
-        
-          <p>
-            I am Aramide Adebesin, a graduate of Mathematics from Obafemi Awolowo University, Ile-Ife, Nigeria, and an independent researcher at 
-            <a href="https://mlcollective.org" target="_blank" rel="noopener noreferrer"> ML Collective</a>, 
-            an open science community for self-driven AI researchers. 
-            I am passionate about leveraging machine learning to address challenges in healthcare, particularly in resource-constrained environments.
-          </p>
+      {/* Decorative background shapes */}
+      <div className="hero-bg" aria-hidden="true">
+        <span className="blob blob-purple" />
+        <span className="blob blob-accent" />
+        <span className="ring" />
+        <span className="dot" />
+      </div>
 
-          <p>
-            My research interests include Computer Vision, Natural Language Processing and its applications in healthcare. I am dedicated to advancing AI technologies that can improve healthcare outcomes and accessibility for underserved populations.
-          </p>
-        </div>
-        <div className="hero-image">
-          <img src={profile} alt="Profile" />
+      <div className="hero-inner">
+        <div className="hero-content">
+          <div className="hero-text">
+            <p className="eyebrow">Hi, I&rsquo;m</p>
+            <h1>
+              Aramide <span className="gradient-text">Adebesin</span>
+            </h1>
+            <TypedTagline />
+
+            <ul className="interests" aria-label="Areas of interest">
+              {interests.map((item, index) => (
+                <li key={item} className={`interest interest-${index + 1}`}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="social-links">
+              <a href="mailto:adebesinaramide@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+              <a href="https://drive.google.com/file/d/1zfo1qMiF0SwVEHC4IYKH-d2EmVARPGu3/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+              <a href="https://github.com/Adebesin-Aramide" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/aramide-adebesin/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://x.com/hara__myde" target="_blank" rel="noopener noreferrer">Twitter</a>
+            </div>
+          </div>
+
+          <div className="hero-image">
+            <div className="photo-frame">
+              <div className="photo-card" />
+              <img src={profile} alt="Aramide Adebesin" />
+              <span className="deco deco-a" aria-hidden="true" />
+              <span className="deco deco-b" aria-hidden="true" />
+            </div>
+          </div>
         </div>
       </div>
     </HeroContainer>

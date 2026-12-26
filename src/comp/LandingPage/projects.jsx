@@ -1,79 +1,73 @@
 import { useState } from 'react';
 import { ProjectsSection } from '../../assets/styles';
-import image2 from "../../assets/img/proj1.png"
-import image3 from "../../assets/img/proj2.png"
-import image1 from "../../assets/img/proj3.png"
-
 
 const projectsData = [
-    {
-      title: "MediVoice: Multimodal AI for Accessible Medication Management:",
-      category: "GenAI",
-      thumbnail: image2, 
-      tags: ["NLP", "Python", 'Huggingface'],
-      description:
-        "MediVoice is a voice-based mobile app that helps visually impaired people manage their medications on their own. With this app, users can take a picture of a drug label and ask questions by speaking.",
-      highlights: [
-        "Improved medication access for visually impaired",
-        "Presented it as a poster at DLI 2025",
-        "Developed it into a research paper"
-      ],
-      links: {
-        github: "https://github.com/Adebesin-Aramide/Medivoice", 
-        // article: "https://medium.com/maternify-article" 
-      }
+  {
+    name: "MediVoice",
+    subtitle: "Multimodal AI for accessible medication management",
+    category: "GenAI",
+    tags: ["NLP", "Python", "Huggingface"],
+    description:
+      "MediVoice is a voice-based mobile app that helps visually impaired people manage their medications on their own. With this app, users can take a picture of a drug label and ask questions by speaking.",
+    highlights: [
+      "Improved medication access for visually impaired people",
+      "Presented it as a poster at DLI 2025",
+      "Developed it into a research paper",
+    ],
+    links: {
+      github: "https://github.com/Adebesin-Aramide/Medivoice",
     },
-    {
-      title: "Foodie Lens - Yoruba Traditional Dishes Identification App:",
-      category: "Deep Learning",
-      thumbnail: image3, 
-      tags: ["Python", "Computer Vision", "Streamlit"],
-      description:
-        "Foodie Lens is a machine learning-based application designed to identify various traditional Yoruba dishes from images and provide the corresponding recipes and cooking instructions",
-      highlights: [
-        "Achieved high accuracy in classification",
-        "Curated food dataset as a result of this projet",
-        "Presented it as a poster at DSN AI Bootcamp 2024 and won second best poster award"
-      ],
-      links: {
-        github: "https://github.com/Adebesin-Aramide/Foodie_lens", 
-        website: "https://huggingface.co/spaces/Aramide/foodie_lens" 
-      }
+  },
+  {
+    name: "Foodie Lens",
+    subtitle: "Yoruba traditional dishes identification app",
+    category: "Deep Learning",
+    tags: ["Python", "Computer Vision", "Streamlit"],
+    description:
+      "Foodie Lens is a machine learning-based application designed to identify various traditional Yoruba dishes from images and provide the corresponding recipes and cooking instructions.",
+    highlights: [
+      "Achieved high accuracy in classification",
+      "Curated a food dataset as a result of this project",
+      "Presented it as a poster at DSN AI Bootcamp 2024 and won second best poster award",
+    ],
+    links: {
+      github: "https://github.com/Adebesin-Aramide/Foodie_lens",
+      website: "https://huggingface.co/spaces/Aramide/foodie_lens",
     },
-    {
-      title: "UlcerMate: AI-Powered Ulcer Management System",
-      category: "Machine Learning",
-      thumbnail: image1, 
-      tags: ["Python", "Scikit learn", "ML"],
-      description:
-        "UlcerMate is an AI-powered app that helps users log meals, symptoms, and medications to identify personal ulcer triggers and detect risk patterns.",
-      highlights: [
-        "Improved healthcare for ulcer patient",
-        "used real data from actual ulcer patients to train the model"
-      ],
-      links: {
-        github: "https://github.com/Adebesin-Aramide/Ulcer_Management_System", 
-        // article: "https://medium.com/cassava-leaf-disease" 
-      }
-    }
-  ];
-
+  },
+  {
+    name: "UlcerMate",
+    subtitle: "AI-powered ulcer management system",
+    category: "Machine Learning",
+    tags: ["Python", "Scikit learn", "ML"],
+    description:
+      "UlcerMate is an AI-powered app that helps users log meals, symptoms, and medications to identify personal ulcer triggers and detect risk patterns.",
+    highlights: [
+      "Improved healthcare for ulcer patients",
+      "Used real data from actual ulcer patients to train the model",
+    ],
+    links: {
+      github: "https://github.com/Adebesin-Aramide/Ulcer_Management_System",
+    },
+  },
+];
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
 
-  const categories = ['all', ...new Set(projectsData.map(project => project.category))];
+  const categories = ['all', ...new Set(projectsData.map((project) => project.category))];
 
-  const filteredProjects = activeFilter === 'all' 
-    ? projectsData 
-    : projectsData.filter(project => project.category === activeFilter);
+  const filteredProjects =
+    activeFilter === 'all'
+      ? projectsData
+      : projectsData.filter((project) => project.category === activeFilter);
 
   return (
     <ProjectsSection id="projects">
       <h1>Featured Projects</h1>
-      
+
       <div className="filters">
-        {categories.map(category => (
+        {categories.map((category) => (
           <button
             key={category}
             className={activeFilter === category ? 'active' : ''}
@@ -86,52 +80,68 @@ const Projects = () => {
 
       <div className="projects-grid">
         {filteredProjects.map((project, index) => (
-          <div key={index} className="project-card">
-            <div className="project-image">
-              <img src={project.thumbnail} alt={project.title} />
-              <div className="project-overlay">
-                <div className="project-links">
-                  {project.links.github && (
-                    <a href={project.links.github} target="_blank" rel="noopener noreferrer">
-                      <span>GitHub</span>
-                    </a>
-                  )}
-                  {project.links.live && (
-                    <a href={project.links.live} target="_blank" rel="noopener noreferrer">
-                      <span>Live Demo</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
+          <article key={project.name} className={`project-card tone-${index % 3}`}>
+            <header className="project-top">
+              <span className="project-category">{project.category}</span>
+              <span className="project-number" aria-hidden="true">
+                {String(projectsData.indexOf(project) + 1).padStart(2, '0')}
+              </span>
+              <h3>{project.name}</h3>
+              <p className="project-subtitle">{project.subtitle}</p>
+            </header>
 
             <div className="project-content">
-              <h3>{project.title}</h3>
-              
               <div className="tags">
-                {project.tags.map((tag, i) => (
-                  <span key={i}>{tag}</span>
+                {project.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
                 ))}
               </div>
 
-              <p>{project.description}</p>
+              <p className="project-description">{project.description}</p>
 
-              <div className="highlights">
-                {project.highlights.map((highlight, i) => (
-                  <div key={i} className="highlight-item">
-                    <span className="highlight-icon">✦</span>
+              <ul className="highlights">
+                {project.highlights.map((highlight) => (
+                  <li key={highlight} className="highlight-item">
+                    <span className="highlight-icon" aria-hidden="true">✦</span>
                     <span>{highlight}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              {project.links.article && (
-                <a href={project.links.article} className="read-more" target="_blank" rel="noopener noreferrer">
-                  Read Article →
-                </a>
-              )}
+              <div className="project-actions">
+                {project.links.github && (
+                  <a
+                    className="project-btn project-btn-solid"
+                    href={project.links.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {project.links.website && (
+                  <a
+                    className="project-btn project-btn-ghost"
+                    href={project.links.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Try it live <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {project.links.article && (
+                  <a
+                    className="project-btn project-btn-ghost"
+                    href={project.links.article}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read article <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </ProjectsSection>
